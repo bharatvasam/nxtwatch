@@ -1,0 +1,49 @@
+.logincontainer {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+.wholeformcontainer {
+  box-shadow: 5px 5px 5px 5px #e2e8f0;
+  padding: 30px;
+  border-radius: 10px;
+}
+.formcontainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.showpasswordcolor {
+  color: black;
+}
+.username {
+  width: 250px;
+  height: 30px;
+}
+.labelname {
+  color: black;
+}
+.imagecontainer {
+  text-align: center;
+}
+.logowidthandheight {
+  width: 100px;
+  height: 60px;
+  background-color: white;
+  padding-bottom: 10px;
+}
+
+.loginbutton {
+  background-color: #3b82f6;
+  width: 250px;
+  border-radius: 10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: white;
+  outline: none;
+  border: none;
+}
