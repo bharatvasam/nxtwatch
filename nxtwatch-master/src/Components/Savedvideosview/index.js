@@ -37,13 +37,13 @@ const Savedvideosview = () => (
                     No saved videos found
                   </Nosavedhead>
                   <Nosavedpara textcolor={textcolor}>
-                    "Save your videos by clicking a button
+                      Save your videos by clicking a button
                   </Nosavedpara>
                 </Noitemsviewcontainer>
               ) : (
                 <Allvideoscontainer type="none">
                   {savedVideos.map(eachitem => (
-                    <Savedvideoitem details={eachitem} />
+                    <Savedvideoitem details={eachitem} key={eachitem.id} />
                   ))}
                 </Allvideoscontainer>
               )}

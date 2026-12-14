@@ -7,6 +7,7 @@ const Themeandvideocontext = React.createContext({
   toggletheme: () => {},
   changetab: () => {},
   addvideo: () => {},
+  removevideo: () => {},
 })
 
 export default Themeandvideocontext

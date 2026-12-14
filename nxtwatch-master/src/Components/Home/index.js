@@ -64,20 +64,26 @@ class Home extends Component {
     }
 
     const url = `https://apis.ccbp.in/videos/all?search=${searchinput}`
-    const response = await fetch(url, options)
-    console.log(response)
-    if (response.ok) {
-      const data = await response.json()
-      const updateddata = data.videos.map(eachvideo => ({
-        id: eachvideo.id,
-        title: eachvideo.title,
-        thumbnailUrl: eachvideo.thumbnail_url,
-        viewCount: eachvideo.view_count,
-        name: eachvideo.channel.name,
-        profileImageUrl: eachvideo.channel.profile_image_url,
-      }))
-      this.setState({homevideos: updateddata, apistatus: apiconstants.success})
-    } else {
+    try {
+      const response = await fetch(url, options)
+      if (response.ok) {
+        const data = await response.json()
+        const updateddata = data.videos.map(eachvideo => ({
+          id: eachvideo.id,
+          title: eachvideo.title,
+          thumbnailUrl: eachvideo.thumbnail_url,
+          viewCount: eachvideo.view_count,
+          name: eachvideo.channel.name,
+          profileImageUrl: eachvideo.channel.profile_image_url,
+        }))
+        this.setState({
+          homevideos: updateddata,
+          apistatus: apiconstants.success,
+        })
+      } else {
+        this.setState({apistatus: apiconstants.failure})
+      }
+    } catch {
       this.setState({apistatus: apiconstants.failure})
     }
   }

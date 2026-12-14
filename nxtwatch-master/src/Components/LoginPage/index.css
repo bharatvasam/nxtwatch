@@ -23,6 +23,16 @@
 .username {
   width: 250px;
   height: 30px;
+  color: #1e293b;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 4px 8px;
+  box-sizing: border-box;
+}
+.username:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
 }
 .labelname {
   color: black;

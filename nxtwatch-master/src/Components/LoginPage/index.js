@@ -49,14 +49,26 @@ class LoginPage extends Component {
     const url = 'https://apis.ccbp.in/login'
     const options = {
       method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8',
+        Accept: 'application/json',
+      },
       body: JSON.stringify(userdetails),
     }
-    const response = await fetch(url, options)
-    const data = await response.json()
-    if (response.ok === true) {
-      this.onSubmitSuccess(data.jwt_token)
-    } else {
-      this.onSubmitFailure(data.error_msg)
+    if (username.trim() === '' || password.trim() === '') {
+      this.onSubmitFailure('Username and password are required')
+      return
+    }
+    try {
+      const response = await fetch(url, options)
+      const data = await response.json()
+      if (response.ok === true) {
+        this.onSubmitSuccess(data.jwt_token)
+      } else {
+        this.onSubmitFailure(data.error_msg)
+      }
+    } catch {
+      this.onSubmitFailure('Unable to connect. Please try again.')
     }
   }
 
@@ -93,6 +105,10 @@ class LoginPage extends Component {
                 className="username"
                 type="text"
                 id="username"
+                name="username"
+                autoComplete="username"
+                autoFocus
+                required
                 onChange={this.onchangeusername}
                 value={username}
               />
@@ -104,6 +120,9 @@ class LoginPage extends Component {
                 className="username"
                 placeholder="Password"
                 id="password"
+                name="password"
+                autoComplete="current-password"
+                required
                 onChange={this.onchangepassword}
                 value={password}
               />

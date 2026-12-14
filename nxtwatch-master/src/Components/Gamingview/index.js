@@ -38,24 +38,24 @@ class Trendingview extends Component {
       method: 'GET',
     }
 
-    const response = await fetch(apiurl, options)
-    if (response.ok) {
-      const data = await response.json()
-      const getdata = data.videos.map(eachitem => ({
-        id: eachitem.id,
-        title: eachitem.title,
-        thumbnailUrl: eachitem.thumbnail_url,
-        viewCount: eachitem.view_count,
-      }))
-      const {trendingvideos} = this.state
-
-      this.setState(
-        {apistatus: apiconstants.success, trendingvideos: getdata},
-        () => {
-          console.log(trendingvideos)
-        },
-      )
-    } else {
+    try {
+      const response = await fetch(apiurl, options)
+      if (response.ok) {
+        const data = await response.json()
+        const getdata = data.videos.map(eachitem => ({
+          id: eachitem.id,
+          title: eachitem.title,
+          thumbnailUrl: eachitem.thumbnail_url,
+          viewCount: eachitem.view_count,
+        }))
+        this.setState({
+          apistatus: apiconstants.success,
+          trendingvideos: getdata,
+        })
+      } else {
+        this.setState({apistatus: apiconstants.failure})
+      }
+    } catch {
       this.setState({apistatus: apiconstants.failure})
     }
   }

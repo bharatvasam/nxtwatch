@@ -43,7 +43,7 @@ class Navigationbar extends Component {
         return (
           <NavbarContianer bgcolor={bgcolor}>
             <Navlistcontainer type="none">
-              <Navlink to="/">
+              <Navlink key="home-link" to="/">
                 <Navlinkitem
                   key="home"
                   onClick={onClickTabhome}
@@ -59,7 +59,7 @@ class Navigationbar extends Component {
                   <Navtext color={textcolor}>Home</Navtext>
                 </Navlinkitem>
               </Navlink>
-              <Navlink to="/trending">
+              <Navlink key="trending-link" to="/trending">
                 <Navlinkitem
                   key="trending"
                   onClick={onClickTabtrending}
@@ -75,7 +75,7 @@ class Navigationbar extends Component {
                   <Navtext color={textcolor}>Trending</Navtext>
                 </Navlinkitem>
               </Navlink>
-              <Navlink to="/gaming">
+              <Navlink key="gaming-link" to="/gaming">
                 <Navlinkitem
                   key="gaming"
                   onClick={onClickTabGaming}
@@ -91,7 +91,7 @@ class Navigationbar extends Component {
                   <Navtext color={textcolor}>Gaming</Navtext>
                 </Navlinkitem>
               </Navlink>
-              <Navlink to="/saved-videos">
+              <Navlink key="saved-link" to="/saved-videos">
                 <Navlinkitem
                   key="saved"
                   onClick={onClickTabsaved}

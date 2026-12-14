@@ -1,4 +1,4 @@
-import {BrowserRouter, Switch, Route, Redirect} from 'react-router-dom'
+import {Switch, Route, Redirect} from 'react-router-dom'
 import './App.css'
 import {Component} from 'react'
 import ProtectedRoute from './Components/ProtectedRoute'
@@ -24,14 +24,19 @@ class App extends Component {
   }
 
   addvideo = video => {
-    const {savedVideos} = this.state
-    const index = savedVideos.findIndex(eachvideo => eachvideo.id === video.id)
-    if (index === -1) {
-      this.setState({savedVideos: [...savedVideos, video]})
-    } else {
-      savedVideos.splice(index, 1)
-      this.setState({savedVideos})
-    }
+    this.setState(prevState => {
+      const index = prevState.savedVideos.findIndex(
+        eachvideo => eachvideo.id === video.id,
+      )
+      if (index === -1) {
+        return {savedVideos: [...prevState.savedVideos, video]}
+      }
+      return {
+        savedVideos: prevState.savedVideos.filter(
+          eachvideo => eachvideo.id !== video.id,
+        ),
+      }
+    })
   }
 
   removevideo = id => {
@@ -50,6 +55,7 @@ class App extends Component {
           activeTab,
           toggletheme: this.toggletheme,
           addvideo: this.addvideo,
+          removevideo: this.removevideo,
           changetab: this.changetab,
         }}
       >
@@ -69,7 +75,7 @@ class App extends Component {
             component={Savedvideosview}
           />
           <ProtectedRoute exact path="/not-found" component={Notfoundview} />
-          <Redirect to="not-found" />
+          <Redirect to="/not-found" />
         </Switch>
       </Themeandvideocontext.Provider>
     )

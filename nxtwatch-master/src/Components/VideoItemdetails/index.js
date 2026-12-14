@@ -34,6 +34,14 @@ class VideoItemdetails extends Component {
     this.getdetailsofvideo()
   }
 
+  componentDidUpdate(prevProps) {
+    const previousId = prevProps.match.params.id
+    const currentId = this.props.match.params.id
+    if (previousId !== currentId) {
+      this.getdetailsofvideo()
+    }
+  }
+
   getdetailsofvideo = async () => {
     this.setState({apistatus: apiconstant.progress})
     const {match} = this.props

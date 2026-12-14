@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start NxtWatch",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"nxtwatch-master",
+				"start"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

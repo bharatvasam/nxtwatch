@@ -103,7 +103,7 @@ const Playvideo = props => {
               </Videonameandviewsbuttoncontainer>
               <hr />
               <Videoiconanddescription>
-                <Iconimage src={thumbnailUrl} />
+                <Iconimage src={thumbnailUrl} alt={`${name} profile`} />
                 <Iconanddetails>
                   <Channelname textcolor={textcolor}>{name}</Channelname>
                   <Channelsubscribers textcolor={textcolor}>
